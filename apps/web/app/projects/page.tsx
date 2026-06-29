@@ -48,6 +48,14 @@ const projects: Project[] = [
     language: "Python / Rust",
   },
   {
+    name: "libre-mcp",
+    description:
+      "stdio MCP server for controlling LibreOffice from Claude Code and other MCP clients. Create and edit documents, spreadsheets, and presentations over UNO, run formulas, manage slides, and export to PDF, DOCX, XLSX, and PPTX — all driven by your AI assistant. macOS and Linux.",
+    href: "https://github.com/krondor-corp/libre-mcp",
+    docs: "https://libre-mcp.krondor.org",
+    language: "Python",
+  },
+  {
     name: "alexplain",
     description:
       "Personal music site for streaming releases and sharing chord charts. Built with Next.js and backed by JAX object storage.",
