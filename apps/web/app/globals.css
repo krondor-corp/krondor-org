@@ -3,36 +3,39 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light mode - Clean and minimal */
+  /* Light mode - "Field Notes": sage paper, forest-green accent */
   :root {
-    --background: 0 0% 98%; /* Near white */
-    --foreground: 0 0% 15%; /* Near black */
+    --logo-rx: 10px;
+    --logo-fill: hsl(var(--primary));
 
-    --muted: 0 0% 94%; /* Light gray */
-    --muted-foreground: 0 0% 45%; /* Medium gray */
+    --background: 68 27% 94%;
+    --foreground: 120 9% 13%;
 
-    --card: 0 0% 100%; /* White */
-    --card-foreground: 0 0% 15%; /* Near black */
+    --muted: 70 21% 89%;
+    --muted-foreground: 98 5% 40%;
 
-    --popover: 0 0% 100%; /* White */
-    --popover-foreground: 0 0% 15%; /* Near black */
+    --card: 68 27% 94%;
+    --card-foreground: 120 9% 13%;
 
-    --border: 0 0% 88%; /* Light border */
-    --input: 0 0% 88%; /* Light input */
+    --popover: 68 27% 94%;
+    --popover-foreground: 120 9% 13%;
 
-    --primary: 0 0% 15%; /* Near black */
-    --primary-foreground: 0 0% 98%; /* Near white */
+    --border: 75 17% 82%;
+    --input: 75 17% 82%;
 
-    --secondary: 0 0% 94%; /* Light gray */
-    --secondary-foreground: 0 0% 35%; /* Dark gray */
+    --primary: 132 22% 31%;
+    --primary-foreground: 68 27% 94%;
 
-    --accent: 0 0% 94%; /* Light gray */
-    --accent-foreground: 0 0% 15%; /* Near black */
+    --secondary: 70 21% 89%;
+    --secondary-foreground: 120 9% 13%;
+
+    --accent: 70 21% 89%;
+    --accent-foreground: 120 9% 13%;
 
     --destructive: 0 65% 50%; /* Muted red */
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 0 0% 15%; /* Near black */
+    --ring: 132 22% 31%;
 
     --success: 145 50% 40%; /* Muted green */
     --success-foreground: 0 0% 98%;
@@ -41,36 +44,36 @@
     --warning-foreground: 0 0% 98%;
   }
 
-  /* Dark mode - Primary experience */
+  /* Dark mode - "Field Notes": green-black, sage accent */
   .dark {
-    --background: 0 0% 7%; /* Very dark */
-    --foreground: 0 0% 87%; /* Light gray */
+    --background: 120 11% 7%;
+    --foreground: 80 19% 88%;
 
-    --muted: 0 0% 12%; /* Dark gray */
-    --muted-foreground: 0 0% 55%; /* Medium gray */
+    --muted: 120 8% 12%;
+    --muted-foreground: 90 7% 58%;
 
-    --card: 0 0% 10%; /* Slightly lighter */
-    --card-foreground: 0 0% 87%; /* Light gray */
+    --card: 120 11% 7%;
+    --card-foreground: 80 19% 88%;
 
-    --popover: 0 0% 10%; /* Slightly lighter */
-    --popover-foreground: 0 0% 87%; /* Light gray */
+    --popover: 120 11% 7%;
+    --popover-foreground: 80 19% 88%;
 
-    --border: 0 0% 18%; /* Subtle border */
-    --input: 0 0% 18%; /* Subtle input */
+    --border: 120 7% 19%;
+    --input: 120 7% 19%;
 
-    --primary: 0 0% 87%; /* Light gray */
-    --primary-foreground: 0 0% 7%; /* Very dark */
+    --primary: 113 25% 68%;
+    --primary-foreground: 120 11% 7%;
 
-    --secondary: 0 0% 15%; /* Dark gray */
-    --secondary-foreground: 0 0% 70%; /* Light gray */
+    --secondary: 120 8% 12%;
+    --secondary-foreground: 80 19% 88%;
 
-    --accent: 0 0% 15%; /* Dark gray */
-    --accent-foreground: 0 0% 87%; /* Light gray */
+    --accent: 120 8% 12%;
+    --accent-foreground: 80 19% 88%;
 
     --destructive: 0 55% 45%; /* Muted red */
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 0 0% 87%; /* Light gray */
+    --ring: 113 25% 68%;
 
     --success: 145 45% 40%; /* Muted green */
     --success-foreground: 0 0% 98%;
@@ -89,18 +92,37 @@
   html {
     scroll-behavior: smooth;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui,
+      sans-serif;
+  }
 }
 
 @layer utilities {
   .font-sans {
-    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   }
   .font-mono {
-    font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+    font-family: var(--font-mono), ui-monospace, monospace;
   }
 }
 
 @layer components {
+  /* Logo: rounded squares in the accent color. Tuned via --logo-rx and
+     --logo-fill (set in :root); the design kit overrides them to preview. */
+  .logo-mark {
+    fill: var(--logo-fill);
+  }
+  .logo-mark rect {
+    rx: var(--logo-rx);
+  }
+
   /* Simple, reusable components */
   .card {
     @apply bg-card border border-border rounded-lg p-6;

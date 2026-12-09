@@ -35,7 +35,7 @@ export function Subscribe() {
   if (isSubmitted) {
     return (
       <div className="text-sm text-success">
-        subscribed! thanks for joining.
+        Subscribed. Thanks for joining.
       </div>
     );
   }
@@ -46,7 +46,7 @@ export function Subscribe() {
         onClick={() => setIsExpanded(true)}
         className="text-sm text-muted-foreground hover:text-primary transition-colors"
       >
-        subscribe for updates →
+        Subscribe for updates →
       </button>
     );
   }
@@ -68,7 +68,7 @@ export function Subscribe() {
           disabled={isSubmitting}
           className="text-sm px-3 py-1 bg-primary text-primary-foreground rounded hover:opacity-90 transition-opacity disabled:opacity-50"
         >
-          {isSubmitting ? "..." : "subscribe"}
+          {isSubmitting ? "..." : "Subscribe"}
         </button>
         <button
           type="button"

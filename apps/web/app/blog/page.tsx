@@ -1,8 +1,15 @@
 import { formatPublishDate } from "@/lib/blog";
 import type { Blog } from "@/lib/quotient/types";
 import { quotientClient } from "@/services";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Subscribe } from "../components/subscribe";
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description:
+    "Notes from Krondor Corp on engineering, AI, and building products.",
+};
 
 // Force static generation
 export const dynamic = "force-static";
@@ -22,16 +29,19 @@ export default async function BlogPage() {
   }
 
   return (
-    <div className="flex justify-center items-start min-h-[80vh] py-12">
+    <div className="py-16">
       <div className="max-w-2xl w-full">
-        <h1 className="text-2xl font-medium tracking-tight">blog</h1>
+        <h1 className="text-4xl font-medium tracking-tight">Writing</h1>
+        <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+          Notes on engineering, AI, and building products.
+        </p>
 
         <div className="mt-6">
           <Subscribe />
         </div>
 
         {blogs.length === 0 ? (
-          <p className="mt-8 text-muted-foreground">no posts yet...</p>
+          <p className="mt-8 text-muted-foreground">No posts yet.</p>
         ) : (
           <div className="mt-8 space-y-6">
             {blogs.map((blog) => (

@@ -28,7 +28,7 @@ export const socialLinks = [
   },
   {
     name: "Email",
-    href: "mailto:al@krondor.org",
+    href: "mailto:hello@krondor.org",
     icon: (
       <svg
         className="w-6 h-6"

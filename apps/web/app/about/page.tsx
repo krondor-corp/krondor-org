@@ -1,72 +1,73 @@
+import { site } from "@/lib/site";
+import type { Metadata } from "next";
 import { SocialLinks } from "../components/social-links";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Krondor Corp is a technology consultancy founded by Alex Miller.",
+};
+
+const linkClass = "underline underline-offset-4 hover:text-foreground";
+
+function Ext({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
+      {children}
+    </a>
+  );
+}
 
 export default function About() {
   return (
-    <div className="flex justify-center items-start min-h-[80vh] py-12">
-      <div className="max-w-2xl">
-        <h1 className="text-2xl font-medium tracking-tight">about</h1>
-        <p className="mt-6 text-lg text-muted-foreground">
-          Hey, I&apos;m Alex.
-        </p>
-        <div className="mt-6 text-base leading-relaxed text-foreground/90 space-y-4">
+    <div className="py-16 max-w-2xl space-y-20">
+      <section>
+        <h1 className="text-4xl font-medium tracking-tight">About</h1>
+        <div className="mt-8 text-lg leading-relaxed text-muted-foreground space-y-6">
           <p>
-            I&apos;m an serial founding engineer. I&apos;ve spent the last few
-            years building at the intersection of AI, blockchain, and scalable
-            platform architecture.
-          </p>
-          <p>
-            Currently a founding engineer at{" "}
-            <a
-              href="https://getquotient.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              Quotient
-            </a>
-            , building agentic platforms that help businesses engage with
-            audiences through AI. I also run Krondor Corp, helping early-stage
-            startups get from concept to production quickly.
-          </p>
-          <p>
-            Past work includes founding engineer roles at Banyan Computer
-            (decentralized storage), launching MVPs like{" "}
-            <a
-              href="https://satgo.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              SatGo
-            </a>{" "}
-            and{" "}
-            <a
-              href="https://libertai.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              LibertAI
-            </a>
-            , and winning an EigenLayer bounty at EthDenver 2025 with{" "}
-            <a
-              href="https://jax.ac/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              JAX
-            </a>
-            .
-          </p>
-          <p className="text-muted-foreground">
-            Want to work together or just say hi? Reach out.
+            {site.name} is a technology consultancy. We provide fractional CTO
+            and engineering consulting services, build apps for clients, and
+            develop our own software, including{" "}
+            <Ext href="https://geney.ai">Geney</Ext>,{" "}
+            <Ext href="https://jax.krondor.org">JAX</Ext>, and a set of{" "}
+            <Ext href="https://github.com/krondor-corp">open source tools</Ext>.
           </p>
         </div>
-        <div className="mt-8">
-          <SocialLinks className="flex gap-4 justify-center" />
+      </section>
+
+      <section>
+        <h2 className="text-sm text-muted-foreground">Founder</h2>
+        <div className="mt-6 border-t border-border pt-8">
+          <p className="text-xl font-medium tracking-tight">Alex Miller</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Founder &amp; Principal
+          </p>
+          <div className="mt-6 leading-relaxed text-muted-foreground space-y-4">
+            <p>
+              Alex is a serial founding engineer who builds at the intersection
+              of AI, distributed systems, and platform architecture.
+            </p>
+            <p>
+              Alex currently works full time as a founding engineer at{" "}
+              <Ext href="https://getquotient.ai">Quotient</Ext>, building
+              agentic marketing platforms, and takes on a limited number of
+              engagements through {site.name}. Previous work includes a founding
+              engineer role at Banyan Computer (decentralized storage),
+              launching <Ext href="https://satgo.io">SatGo</Ext> and{" "}
+              <Ext href="https://libertai.io">LibertAI</Ext>, and an EigenLayer
+              bounty win at ETHDenver 2025 with JAX.
+            </p>
+          </div>
+          <div className="mt-8">
+            <SocialLinks className="flex gap-4" />
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

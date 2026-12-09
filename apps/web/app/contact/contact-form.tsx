@@ -40,7 +40,7 @@ export function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <p className="text-muted-foreground">Thanks, I&apos;ll be in touch.</p>
+      <p className="text-muted-foreground">Thanks, we&apos;ll be in touch.</p>
     );
   }
 

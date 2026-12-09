@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Products and open source tools from Krondor Corp.",
+};
+
 type Project = {
   name: string;
   description: string;
@@ -56,13 +63,6 @@ const projects: Project[] = [
     language: "Python",
   },
   {
-    name: "alexplain",
-    description:
-      "Personal music site for streaming releases and sharing chord charts. Built with Next.js and backed by JAX object storage.",
-    demo: "https://alexplain.me",
-    language: "TypeScript",
-  },
-  {
     name: "confit",
     description:
       "One config file to rule them all. Define values in confit.toml with interpolation, shell evaluation, and pluggable providers that map URI schemes to any secrets manager or infra tool. Inject env vars, load SSH keys, mask secrets — no more sourcing dotfiles.",
@@ -74,11 +74,11 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <div className="flex justify-center items-start min-h-[80vh] py-12">
-      <div className="max-w-2xl w-full">
-        <h1 className="text-2xl font-medium tracking-tight">projects</h1>
-        <p className="mt-4 text-muted-foreground">
-          Open source work from{" "}
+    <div className="py-16">
+      <div className="max-w-3xl w-full">
+        <h1 className="text-4xl font-medium tracking-tight">Work</h1>
+        <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+          Products and open source tools built and maintained by{" "}
           <a
             href="https://github.com/krondor-corp"
             target="_blank"
@@ -89,30 +89,29 @@ export default function Projects() {
           </a>
           .
         </p>
-        <div className="mt-8 space-y-6">
+        <div className="mt-12 divide-y divide-border border-y border-border">
           {projects.map((project) => (
-            <div
-              key={project.name}
-              className="border border-border rounded-lg p-5 transition-colors hover:border-foreground/20 hover:bg-muted/50"
-            >
+            <div key={project.name} className="py-8">
               <div className="flex items-center justify-between">
                 {project.href ? (
                   <a
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-lg font-medium hover:text-primary transition-colors"
+                    className="text-xl font-medium tracking-tight hover:opacity-70 transition-opacity"
                   >
                     {project.name}
                   </a>
                 ) : (
-                  <span className="text-lg font-medium">{project.name}</span>
+                  <span className="text-xl font-medium tracking-tight">
+                    {project.name}
+                  </span>
                 )}
-                <span className="text-xs text-muted-foreground border border-border rounded px-2 py-0.5">
+                <span className="text-xs font-mono text-muted-foreground">
                   {project.language}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+              <p className="mt-3 text-muted-foreground leading-relaxed">
                 {project.description}
               </p>
               <div className="mt-3 flex gap-4">
