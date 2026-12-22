@@ -3,83 +3,91 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light mode - "Field Notes": sage paper, forest-green accent */
+  /* "Paper": cream sheet, ink text; links are ink too, marked by the underline.
+     Dark mode ("lamplight") follows the visitor's OS setting. */
   :root {
-    --logo-rx: 10px;
-    --logo-fill: hsl(var(--primary));
+    color-scheme: light;
+    --font-heading: var(--font-sans);
+    --logo-rx: 0px;
+    --logo-fill: currentColor;
+  }
+  :root {
+    --background: 42 50% 96%;
+    --foreground: 33 15% 15%;
 
-    --background: 68 27% 94%;
-    --foreground: 120 9% 13%;
+    --muted: 42 35% 93%;
+    --muted-foreground: 33 9% 43%;
 
-    --muted: 70 21% 89%;
-    --muted-foreground: 98 5% 40%;
+    --card: 42 50% 96%;
+    --card-foreground: 33 15% 15%;
 
-    --card: 68 27% 94%;
-    --card-foreground: 120 9% 13%;
+    --popover: 42 50% 96%;
+    --popover-foreground: 33 15% 15%;
 
-    --popover: 68 27% 94%;
-    --popover-foreground: 120 9% 13%;
+    --border: 39 29% 86%;
+    --input: 39 29% 86%;
 
-    --border: 75 17% 82%;
-    --input: 75 17% 82%;
+    --primary: 33 15% 15%;
+    --primary-foreground: 42 50% 96%;
 
-    --primary: 132 22% 31%;
-    --primary-foreground: 68 27% 94%;
+    --secondary: 42 35% 93%;
+    --secondary-foreground: 33 15% 15%;
 
-    --secondary: 70 21% 89%;
-    --secondary-foreground: 120 9% 13%;
+    --accent: 42 35% 93%;
+    --accent-foreground: 33 15% 15%;
 
-    --accent: 70 21% 89%;
-    --accent-foreground: 120 9% 13%;
+    --ring: 33 15% 15%;
 
-    --destructive: 0 65% 50%; /* Muted red */
+    --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 132 22% 31%;
-
-    --success: 145 50% 40%; /* Muted green */
+    --success: 145 45% 35%;
     --success-foreground: 0 0% 98%;
 
-    --warning: 38 70% 50%; /* Muted orange */
+    --warning: 38 70% 45%;
     --warning-foreground: 0 0% 98%;
   }
 
-  /* Dark mode - "Field Notes": green-black, sage accent */
-  .dark {
-    --background: 120 11% 7%;
-    --foreground: 80 19% 88%;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+    }
+    :root {
+      --background: 34 15% 9%;
+      --foreground: 38 37% 88%;
 
-    --muted: 120 8% 12%;
-    --muted-foreground: 90 7% 58%;
+      --muted: 37 13% 12%;
+      --muted-foreground: 33 10% 58%;
 
-    --card: 120 11% 7%;
-    --card-foreground: 80 19% 88%;
+      --card: 34 15% 9%;
+      --card-foreground: 38 37% 88%;
 
-    --popover: 120 11% 7%;
-    --popover-foreground: 80 19% 88%;
+      --popover: 34 15% 9%;
+      --popover-foreground: 38 37% 88%;
 
-    --border: 120 7% 19%;
-    --input: 120 7% 19%;
+      --border: 35 13% 18%;
+      --input: 35 13% 18%;
 
-    --primary: 113 25% 68%;
-    --primary-foreground: 120 11% 7%;
+      --primary: 38 37% 88%;
+      --primary-foreground: 34 15% 9%;
 
-    --secondary: 120 8% 12%;
-    --secondary-foreground: 80 19% 88%;
+      --secondary: 37 13% 12%;
+      --secondary-foreground: 38 37% 88%;
 
-    --accent: 120 8% 12%;
-    --accent-foreground: 80 19% 88%;
+      --accent: 37 13% 12%;
+      --accent-foreground: 38 37% 88%;
 
-    --destructive: 0 55% 45%; /* Muted red */
-    --destructive-foreground: 0 0% 98%;
+      --ring: 38 37% 88%;
 
-    --ring: 113 25% 68%;
+      --destructive: 0 60% 60%;
+      --destructive-foreground: 0 0% 98%;
 
-    --success: 145 45% 40%; /* Muted green */
-    --success-foreground: 0 0% 98%;
+      --success: 145 45% 35%;
+      --success-foreground: 0 0% 98%;
 
-    --warning: 38 60% 50%; /* Muted orange */
-    --warning-foreground: 0 0% 98%;
+      --warning: 38 70% 45%;
+      --warning-foreground: 0 0% 98%;
+    }
   }
 
   html,
@@ -93,20 +101,20 @@
     scroll-behavior: smooth;
   }
 
+  /* Headings share the body face; pages size them with classes. */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui,
-      sans-serif;
+    font-family: var(--font-heading), ui-serif, Georgia, serif;
   }
 }
 
 @layer utilities {
   .font-sans {
-    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans), ui-serif, Georgia, serif;
   }
   .font-mono {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -141,7 +149,7 @@
   }
 
   .input {
-    @apply w-full px-3 py-2 bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-input;
+    @apply w-full px-0 py-1 bg-transparent border-0 border-b border-input rounded-none focus:outline-none focus:border-foreground;
   }
 
   .text-muted {

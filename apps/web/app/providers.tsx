@@ -1,7 +1,6 @@
 "use client";
 
 import { QuotientProvider } from "@quotientjs/react";
-import { ThemeProvider } from "@repo/ui";
 
 interface ClientProvidersProps {
   children: React.ReactNode;
@@ -26,9 +25,7 @@ export function ClientProviders({ children }: ClientProvidersProps) {
       }}
       autoTrackPageViews={!!quotientApiKey}
     >
-      <ThemeProvider defaultTheme="dark" storageKey="geney-theme">
-        {children}
-      </ThemeProvider>
+      {children}
     </QuotientProvider>
   );
 }

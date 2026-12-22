@@ -1,10 +1,11 @@
-import { formatAuthorString, formatPublishDate } from "@/lib/blog";
-import { quotientClient } from "@/services";
+import { quotientClient } from "@/lib/quotient";
 import { Blog as BlogContent } from "@quotientjs/react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { fixHardBreaks } from "../_lib/content";
+import { formatAuthorString, formatPublishDate } from "../_lib/format";
 
 // Force static generation
 export const dynamic = "force-static";
@@ -122,11 +123,11 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
   }
 
   return (
-    <div className="flex justify-center py-12">
-      <div className="max-w-3xl w-full">
+    <div>
+      <div>
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+          className="inline-flex items-center gap-1 text-[0.85em] text-muted-foreground hover:text-foreground mb-[2em]"
         >
           <svg
             className="w-4 h-4"
@@ -141,18 +142,18 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
               d="M15 19l-7-7 7-7"
             />
           </svg>
-          back to posts
+          Writing
         </Link>
 
         <article>
           {/* Header */}
-          <header className="mb-10">
-            <h1 className="text-2xl font-medium tracking-tight">
+          <header className="mb-[2em]">
+            <h1 className="text-[1.35em] leading-tight font-semibold">
               {blog.title}
             </h1>
 
             {/* Meta */}
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <div className="mt-[0.5em] flex flex-wrap items-center gap-2 text-[0.8em] text-muted-foreground">
               {blog.authors && blog.authors.length > 0 && (
                 <>
                   <span>
@@ -179,7 +180,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
             </div>
 
             {blog.metaDescription && (
-              <p className="mt-4 text-muted-foreground leading-relaxed">
+              <p className="mt-[1em] italic text-muted-foreground">
                 {blog.metaDescription}
               </p>
             )}
@@ -187,13 +188,13 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
 
           {/* Featured Image */}
           {blog.dominantImageUrl && (
-            <div className="mb-12">
+            <div className="mb-[2em]">
               <Image
                 src={blog.dominantImageUrl}
                 alt={blog.title}
                 width={1200}
                 height={630}
-                className="w-full rounded-lg"
+                className="w-full"
                 style={{ objectFit: "cover" }}
               />
             </div>
@@ -202,27 +203,27 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
           {/* Content */}
           <div className="max-w-none">
             <BlogContent
-              content={blog.content}
+              content={fixHardBreaks(blog.content)}
               elementClassName={{
-                strong: "font-medium",
+                strong: "font-semibold",
                 em: "italic",
-                code: "px-1 py-0.5 rounded bg-muted text-sm font-mono",
-                a: "underline underline-offset-2 hover:text-foreground transition-colors",
-                h1: "text-xl font-medium mb-4 mt-8",
-                h2: "text-lg font-medium mb-3 mt-8",
-                h3: "text-base font-medium mb-3 mt-6",
-                h4: "text-base font-medium mb-2 mt-4",
-                h5: "text-sm font-medium mb-2 mt-3",
-                h6: "text-sm font-medium mb-2 mt-2",
-                p: "mb-4 leading-relaxed text-foreground/90",
-                ul: "list-disc pl-5 mb-4 space-y-1",
-                ol: "list-decimal pl-5 mb-4 space-y-1",
-                li: "leading-relaxed text-foreground/90",
+                code: "px-1 py-0.5 rounded bg-muted text-[0.8em] font-mono",
+                a: "text-primary underline underline-offset-[0.2em] decoration-1 hover:decoration-2",
+                h1: "font-semibold mb-[0.75em] mt-[2.5em]",
+                h2: "font-semibold mb-[0.75em] mt-[2.5em]",
+                h3: "font-semibold italic mb-[0.5em] mt-[2em]",
+                h4: "italic mb-[0.5em] mt-[1.5em]",
+                h5: "italic mb-[0.5em] mt-[1.5em]",
+                h6: "italic mb-[0.5em] mt-[1.5em]",
+                p: "mb-[1em]",
+                ul: "list-disc pl-[1.25em] mb-[1em] space-y-[0.25em]",
+                ol: "list-decimal pl-[1.25em] mb-[1em] space-y-[0.25em]",
+                li: "",
                 blockquote:
-                  "border-l-2 border-border pl-4 py-1 my-4 text-muted-foreground",
+                  "border-l-2 border-border pl-[1em] my-[1em] italic text-muted-foreground",
                 codeBlock:
-                  "bg-muted p-4 rounded mb-4 mt-2 overflow-x-auto font-mono text-sm",
-                image: "rounded my-6 w-full",
+                  "bg-muted p-[1em] mb-[1em] mt-[0.5em] overflow-x-auto font-mono text-[0.75em] leading-relaxed",
+                image: "my-[1.5em] w-full",
                 asset: "my-4",
               }}
             />

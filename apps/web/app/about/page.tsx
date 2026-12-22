@@ -1,73 +1,73 @@
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
+import { A } from "../components/prose";
 import { SocialLinks } from "../components/social-links";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Krondor Corp is a technology consultancy founded by Alex Miller.",
+  description: "Krondor Corp is Alex Miller's independent tech consultancy.",
 };
 
-const linkClass = "underline underline-offset-4 hover:text-foreground";
-
-function Ext({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={linkClass}
-    >
-      {children}
-    </a>
-  );
-}
+const list =
+  "mt-[0.75em] list-disc pl-[1.25em] space-y-[0.25em] marker:text-muted-foreground";
 
 export default function About() {
   return (
-    <div className="py-16 max-w-2xl space-y-20">
-      <section>
-        <h1 className="text-4xl font-medium tracking-tight">About</h1>
-        <div className="mt-8 text-lg leading-relaxed text-muted-foreground space-y-6">
-          <p>
-            {site.name} is a technology consultancy. We provide fractional CTO
-            and engineering consulting services, build apps for clients, and
-            develop our own software, including{" "}
-            <Ext href="https://geney.ai">Geney</Ext>,{" "}
-            <Ext href="https://jax.krondor.org">JAX</Ext>, and a set of{" "}
-            <Ext href="https://github.com/krondor-corp">open source tools</Ext>.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-sm text-muted-foreground">Founder</h2>
-        <div className="mt-6 border-t border-border pt-8">
-          <p className="text-xl font-medium tracking-tight">Alex Miller</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Founder &amp; Principal
-          </p>
-          <div className="mt-6 leading-relaxed text-muted-foreground space-y-4">
-            <p>
-              Alex is a serial founding engineer who builds at the intersection
-              of AI, distributed systems, and platform architecture.
-            </p>
-            <p>
-              Alex currently works full time as a founding engineer at{" "}
-              <Ext href="https://getquotient.ai">Quotient</Ext>, building
-              agentic marketing platforms, and takes on a limited number of
-              engagements through {site.name}. Previous work includes a founding
-              engineer role at Banyan Computer (decentralized storage),
-              launching <Ext href="https://satgo.io">SatGo</Ext> and{" "}
-              <Ext href="https://libertai.io">LibertAI</Ext>, and an EigenLayer
-              bounty win at ETHDenver 2025 with JAX.
-            </p>
-          </div>
-          <div className="mt-8">
-            <SocialLinks className="flex gap-4" />
-          </div>
-        </div>
-      </section>
-    </div>
+    <article>
+      <h1 className="sr-only">About</h1>
+      <p>
+        {site.name} is an independent tech consultancy, owned and operated by
+        myself. I am a serial founding engineer, these days building lots of
+        agentic software and distributed systems. I work with startups and
+        founders on their technical strategy, architecture, and engineering
+        challenges. Here are some of the things I've done over the years:
+      </p>
+      <ul className="mt-[1.5em] list-disc pl-[1.25em] space-y-[0.4em] marker:text-muted-foreground">
+        <li>
+          <span className="text-muted-foreground tabular-nums">2025 – now</span>{" "}
+          &middot; Since 2025 I've been operating as a Founding engineer at{" "}
+          <A href="/work/quotient">Quotient</A>
+        </li>
+        <li>
+          <span className="text-muted-foreground tabular-nums">
+            2025 – 2026
+          </span>{" "}
+          &middot; during which time I Co-founded{" "}
+          <A href="/work/geney">Geney</A> with a friend of mine.
+        </li>
+        <li>
+          <span className="text-muted-foreground tabular-nums">2024 – now</span>{" "}
+          &middot; In 2024 I founded {site.name},
+        </li>
+        <li>
+          <span className="text-muted-foreground tabular-nums">
+            2024 – 2025
+          </span>{" "}
+          &middot; through which I acted as a lead Bitcoin protocols engineer
+          for <A href="/work/satrepublic">SatRepublic</A>
+        </li>
+        <li>
+          <span className="text-muted-foreground tabular-nums">2024</span>{" "}
+          &middot; and developed decentralized and private AI products for{" "}
+          <A href="/work/libertai">LibertAI</A>
+        </li>
+        <li>
+          <span className="text-muted-foreground tabular-nums">
+            2022 – 2024
+          </span>{" "}
+          &middot; Before that I was a founding engineer at{" "}
+          <A href="/work/banyan">Banyan Storage</A>,
+        </li>
+        <li>
+          <span className="text-muted-foreground tabular-nums">
+            2018 – 2022
+          </span>{" "}
+          &middot; which I joined right after graduating with a B.S. in Computer
+          Science from <A href="/work/uc">University of Chicago</A>
+        </li>
+      </ul>
+      <p className="mt-[2em] text-right font-semibold">&mdash; Alex</p>
+      <SocialLinks className="mt-[2em] flex gap-5" />
+    </article>
   );
 }

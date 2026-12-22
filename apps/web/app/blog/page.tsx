@@ -1,9 +1,9 @@
-import { formatPublishDate } from "@/lib/blog";
-import type { Blog } from "@/lib/quotient/types";
-import { quotientClient } from "@/services";
+import { quotientClient } from "@/lib/quotient";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Subscribe } from "../components/subscribe";
+import { formatPublishDate } from "./_lib/format";
+import type { Blog } from "./_lib/quotient";
+import { Subscribe } from "./_lib/subscribe";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -29,30 +29,24 @@ export default async function BlogPage() {
   }
 
   return (
-    <div className="py-16">
-      <div className="max-w-2xl w-full">
-        <h1 className="text-4xl font-medium tracking-tight">Writing</h1>
-        <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-          Notes on engineering, AI, and building products.
-        </p>
-
-        <div className="mt-6">
-          <Subscribe />
-        </div>
+    <div>
+      <div>
+        <h1 className="sr-only">Writing</h1>
+        <Subscribe />
 
         {blogs.length === 0 ? (
-          <p className="mt-8 text-muted-foreground">No posts yet.</p>
+          <p className="mt-[2em] text-muted-foreground">No posts yet.</p>
         ) : (
-          <div className="mt-8 space-y-6">
+          <div className="mt-[2em] space-y-[1em]">
             {blogs.map((blog) => (
               <article key={blog.slug}>
                 <Link href={`/blog/${blog.slug}`} className="group block">
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                    <h2 className="text-base group-hover:text-foreground text-muted-foreground transition-colors">
+                    <h2 className="underline-offset-[0.2em] decoration-1 group-hover:underline">
                       {blog.title}
                     </h2>
                     {blog.publishDate && (
-                      <span className="text-sm text-muted-foreground/60 whitespace-nowrap">
+                      <span className="text-[0.8em] text-muted-foreground whitespace-nowrap">
                         {formatPublishDate(blog.publishDate)}
                       </span>
                     )}

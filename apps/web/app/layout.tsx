@@ -1,18 +1,16 @@
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
-import { ClientProviders } from "@/providers/client-providers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "./components/site-nav";
+import { ClientProviders } from "./providers";
 
-const bricolage = Bricolage_Grotesque({
+// One typeface for everything ("text on paper"); mono only for code.
+const baskerville = Libre_Baskerville({
   subsets: ["latin"],
-  variable: "--font-heading",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   variable: "--font-sans",
 });
 
@@ -24,13 +22,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://krondor.org"),
   title: {
-    default: "Krondor Corp | Fractional CTO, Consulting & App Development",
-    template: "%s | Krondor Corp",
+    default: site.name,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Krondor Corp provides fractional CTO and engineering consulting services, builds apps for clients, and develops its own software products and open source tools.",
+  description: site.tagline,
   openGraph: {
-    siteName: "Krondor Corp",
+    siteName: site.name,
     type: "website",
   },
 };
@@ -60,23 +57,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${baskerville.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var theme = localStorage.getItem('geney-theme') || 'dark';
-                if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              })();
-            `,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -84,33 +67,25 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased text-[16px] leading-[1.75]">
         <ClientProviders>
-          <div className="flex flex-col min-h-screen max-w-5xl mx-auto px-6">
+          <div className="flex flex-col min-h-screen mx-auto w-full max-w-[calc(60ch+3rem)] px-6">
             <SiteNav />
 
-            <main className="flex-grow mb-16">{children}</main>
+            <main className="flex-grow pt-12 pb-24">{children}</main>
 
-            <footer className="mt-auto border-t border-border">
-              <div className="py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-sm text-muted-foreground">
-                <p>
-                  &copy; {currentYear} {site.name}
-                </p>
-                <div className="flex gap-6">
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="hover:text-foreground transition-colors"
-                  >
-                    {site.email}
-                  </a>
-                  <Link
-                    href="/privacy"
-                    className="hover:text-foreground transition-colors"
-                  >
-                    Privacy
-                  </Link>
-                </div>
-              </div>
+            <footer className="mt-auto py-8 text-[0.8em] text-muted-foreground">
+              &copy; {currentYear} {site.name} &middot;{" "}
+              <a
+                href={`mailto:${site.email}`}
+                className="hover:text-foreground"
+              >
+                {site.email}
+              </a>{" "}
+              &middot;{" "}
+              <Link href="/privacy" className="hover:text-foreground">
+                Privacy
+              </Link>
             </footer>
           </div>
         </ClientProviders>
