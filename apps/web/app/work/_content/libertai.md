@@ -6,7 +6,7 @@ end: 2024-05
 blurb: "Decentralized LLMs."
 ---
 
-I lead product development on a
+I led product development on a
 decentralized AI project, defining and 
 building out chat products powered
 by a decentralized LLM network. 

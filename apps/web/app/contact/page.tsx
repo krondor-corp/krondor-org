@@ -13,8 +13,8 @@ export default function Contact() {
     <article>
       <h1 className="sr-only">Contact</h1>
       <p>
-        For inquiries write to <A href={`mailto:${site.email}`}>{site.email}</A>
-        .
+        For inquiries, write to{" "}
+        <A href={`mailto:${site.email}`}>{site.email}</A>.
       </p>
       <p className="mt-[1em]">
         Be sure to include what you&apos;re building and how you think I can

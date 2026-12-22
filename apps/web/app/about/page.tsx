@@ -25,14 +25,14 @@ export default function About() {
       <ul className="mt-[1.5em] list-disc pl-[1.25em] space-y-[0.4em] marker:text-muted-foreground">
         <li>
           <span className="text-muted-foreground tabular-nums">2025 – now</span>{" "}
-          &middot; Since 2025 I've been operating as a Founding engineer at{" "}
+          &middot; I've been operating as a founding engineer at{" "}
           <A href="/work/quotient">Quotient</A>
         </li>
         <li>
           <span className="text-muted-foreground tabular-nums">
             2025 – 2026
           </span>{" "}
-          &middot; during which time I Co-founded{" "}
+          &middot; during which time I co-founded{" "}
           <A href="/work/geney">Geney</A> with a friend of mine.
         </li>
         <li>
@@ -63,7 +63,7 @@ export default function About() {
             2018 – 2022
           </span>{" "}
           &middot; which I joined right after graduating with a B.S. in Computer
-          Science from <A href="/work/uc">University of Chicago</A>
+          Science from the University of Chicago
         </li>
       </ul>
       <p className="mt-[2em] text-right font-semibold">&mdash; Alex</p>
