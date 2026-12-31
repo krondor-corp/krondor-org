@@ -8,12 +8,12 @@ import { SiteNav } from "./components/site-nav";
 // next/font serves both from this app and sizes the fallback to match,
 // so text doesn't shift when they load.
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "greek"],
   variable: "--font-sans",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "greek"],
   variable: "--font-mono",
 });
 

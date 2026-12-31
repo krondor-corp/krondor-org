@@ -48,15 +48,31 @@ export default function Home() {
   return (
     <>
       <section id="top" aria-labelledby="hero-title" className="pt-8 sm:pt-16">
-        <SectionLabel>
-          <span className="text-brand">{site.name}</span>
-        </SectionLabel>
-        <h1
-          id="hero-title"
-          className="mt-3 text-[2.25em] leading-[1.15] font-semibold tracking-tight sm:text-[2.75em]"
-        >
-          {site.tagline}.
+        <h1 id="hero-title" className="sr-only">
+          {site.name}: {site.tagline}
         </h1>
+        <div aria-hidden="true">
+          <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span
+              lang="el"
+              className="text-[3.5em] leading-none font-semibold tracking-tight sm:text-[4.5em]"
+            >
+              {site.greek}
+            </span>
+            <span className="font-mono text-[1.1em] text-muted-foreground">
+              ({site.pronounced})
+            </span>
+            <span className="font-mono text-[0.9em] italic text-muted-foreground">
+              n.
+            </span>
+          </p>
+          <p className="mt-4 border-l-2 border-brand pl-4 text-[1.25em] italic text-foreground/90">
+            {site.gloss}
+          </p>
+        </div>
+        <p className="mt-10 text-[1.6em] leading-[1.25] font-semibold tracking-tight">
+          {site.tagline}.
+        </p>
         <p className="mt-6 text-[1.125em] text-foreground/90">
           You write the issues. Agents pick them up, each working in a machine
           of its own, and come back with a pull request for you to review.

@@ -8,7 +8,7 @@ const config: Config = {
     "../../packages/ui/src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    // mojo is square: every radius is 0 (shared components included).
+    // texvn is square: every radius is 0 (shared components included).
     borderRadius: {
       none: "0",
       sm: "0",

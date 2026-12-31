@@ -21,7 +21,8 @@ export function SiteNav() {
           <span aria-hidden="true" className="mr-1.5 text-brand">
             &#9632;
           </span>
-          {site.name}
+          <span lang="el">{site.greek}</span>
+          <span className="sr-only"> ({site.name})</span>
         </a>
         <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.75rem] uppercase tracking-wide">
           {navItems.map((item) => (
