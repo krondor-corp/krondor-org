@@ -4,7 +4,8 @@ Developer blog. Next.js with Quotient CMS.
 
 ## Structure
 
-- `apps/web` - Next.js app
+- `apps/web` - Next.js app (krondor.org)
+- `apps/mojo` - One-page marketing site for mojo (mojo.krondor.org); runs with `pnpm --filter mojo dev` on :3001, no secrets needed. Name, tagline, email and URL live in `apps/mojo/src/lib/site.ts`
 - `packages/ui` - Shared UI component library
 
 ## Development
