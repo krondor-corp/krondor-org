@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 @layer base {
-  /* mojo's theme: paper and ink in light mode, dark mode follows the
-     visitor's OS setting. Tokens are HSL triples, used as hsl(var(--x)). */
+  /* The theme of the owner's mojo workspace, token for token (light and
+     dark, radius 0). Dark mode follows the visitor's OS setting. Tokens are
+     HSL triples, used as hsl(var(--x)). Keep in step with the workspace. */
   :root {
     color-scheme: light;
 
@@ -33,7 +34,12 @@
     --brand: 16 71% 59%;
 
     --destructive: 10 51% 42%;
-    --destructive-foreground: 47 45% 97%;
+    --destructive-foreground: 0 0% 100%;
+
+    --popover: 47 45% 97%;
+    --popover-foreground: 21 22% 14%;
+
+    --radius: 0px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -65,7 +71,10 @@
       --brand: 38 37% 88%;
 
       --destructive: 0 60% 60%;
-      --destructive-foreground: 34 15% 9%;
+      --destructive-foreground: 0 0% 98%;
+
+      --popover: 34 15% 9%;
+      --popover-foreground: 38 37% 88%;
     }
   }
 
